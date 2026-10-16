@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+    <meta charset="UTF-8" />
+    <meta name="description" content="CWA Help Desk Appointment Form" />
+    <meta name="keywords" content="HTML, Form, Swinburne, Help Desk, COS10026" />
+    <meta name="author" content="Minh Quan Bui" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CWA Help Desk Appointment</title>
+
+</head>
+
+<body>
+    <!-- hyperlink -->
+    <a href="http://www.swin.edu.au" target="_blank">
+        <img src="logo.png" alt="Swinburne University Logo" />
+    </a>
+
+
+    <h1>CWA Help Desk Appointment</h1>
+    <p>The Help Desk is located in ATC620. Open 10:30 to 19:00 Monday to Friday</p>
+    <p>Check Blackboard for when CWA tutors will be there.</p>
+
+    <form method="post" action="https://mercury.swin.edu.au/it000000/formtest.php">
+
+        <!-- detail -->
+        <fieldset>
+            <legend>Student details</legend>
+            
+            <p>
+                <label for="sid">Student ID</label>
+                <input type="text" name="sid" id="sid" required="required" pattern="\d{7,10}"/>
+            </p>
+
+            <p>
+                <label for="gname">Given Name</label>
+                <input type="text" name="gname" id="gname" maxlength="15" required="required" pattern="[A-Za-z]+"/>
+                
+                <label for="fname">Family Name</label>
+                <input type="text" name="fname" id="fname" maxlength="15" required="required" pattern="[A-Za-z]+"/>
+            </p>
+
+        </fieldset>
+
+<!-- choose unit -->
+        <fieldset>
+            <legend>Your unit</legend>
+            
+            <p>
+                <input type="radio" id="unit1" name="unit" value="COS10011" required="required" />
+                <label for="unit1">COS10011</label>
+
+                <input type="radio" id="unit2" name="unit" value="COS60004" />
+                <label for="unit2">COS60004</label>
+
+                <input type="radio" id="unit3" name="unit" value="COS60007" />
+                <label for="unit3">COS60007</label>
+            </p>
+
+            <!-- choose your tutor -->
+            <p>
+                <label for="tutor">Your Tutor</label>
+                <select name="tutor" id="tutor" required="required">
+                    <option value="">Please Select</option>
+                    <option value="tutor1">Pham Tran Quoc Dung</option>
+                    <option value="tutor2">Dao Duy Kha</option>
+                    <option value="tutor3">KhoNgenNgen</option>
+                    <option value="tutor4">Minh Quan Bui</option>    
+                    <option value="tutor5">The Vinh Bui</option>
+                    <option value="tutor6">The Nam Bui</option>   
+                </select>
+            </p>
+
+        </fieldset>
+
+
+
+        <fieldset>
+
+            <!-- choose isssue -->
+            <legend>Issue</legend>
+            <p>
+                <label><input type="checkbox" name="issue[]" value="html"  checked="checked"/> HTML</label>
+                <label><input type="checkbox" name="issue[]" value="css"/> CSS</label>
+                <label><input type="checkbox" name="issue[]" value="js" /> JavaScript</label>
+                <label><input type="checkbox" name="issue[]" value="php" /> PHP</label>
+                <label><input type="checkbox" name="issue[]" value="mysql" /> MySQL</label>
+            </p>
+
+
+            <!-- description issue -->
+            <p>
+                <label for="description">Description of Issue</label><br />
+                <textarea id="description" name="description" rows="4" cols="40" placeholder="Write description of your problem here..."></textarea>
+            </p>
+        </fieldset>
+
+
+
+<!-- date time  -->
+        <fieldset>
+            <legend>Preferred Date / Time</legend>
+
+            <p>
+                <label for="date">Date</label>
+                <input type="text" id="date" name="date" placeholder="dd/mm/yyyy" pattern="\d{1,2}/\d{1,2}/\d{4}" />
+            </p>
+
+            <p>
+                <label for="time">Time</label>
+                <input type="text" id="time" name="time" placeholder="00:00" pattern="\d{1,2}:\d{2}" />
+            </p>
+        </fieldset>
+
+<!-- submit and reset -->
+        <p>
+            <input type="submit" value="Book" />
+            <input type="reset" value="Reset form" />
+        </p>
+
+    </form>
+
+</body>
+</html>
